@@ -23,7 +23,7 @@ Si la carte `NeuroBoardS3` n'est pas installée sur le PC : `pio run -e esp32s3 
 | `src/oled.*` | pilote SSD1306 écrit avec Wire (menu des réglages) | FS5, ET3.2, ET5.1, ET5.2 |
 | `src/buzzer.*` | lecteur de mélodie non bloquant avec `ledcWriteTone()` | FS4, ET4.1–4.2, ET4.6 |
 | `src/melodies.h` | 5 mélodies (< 10 s) en tableaux `const` → mémoire Flash : Frère Jacques, Au clair de la lune, Lever de soleil, Tetris (Korobeiniki), Machine à laver (La Truite de Schubert) | ET3.6, ET4.3–4.5 |
-| `src/ultrason.*` | HC-SR04, détection de la main < 10 cm | FS6, ET6.1 |
+| `src/ultrason.*` | HC-SR04, détection de la main (distance plus courte que la référence) | FS6, ET6.1 |
 | `src/reglages.*` | sauvegarde des réglages en Flash (Preferences) | |
 
 ## Utilisation
@@ -54,9 +54,15 @@ Au milieu (les 2 lignes centrales, 32 LEDs) : les 4 LEDs du centre clignotent à
 ## Comment l'alarme fonctionne (pour l'algorigramme de la soutenance 2)
 
 1. Toutes les 20 ms : lecture de la RTC.
-2. À chaque nouvelle minute : si réveil activé et heure = heure du réveil (ou fin du snooze) → mode ALARME.
+2. À chaque nouvelle minute : si réveil activé et heure = heure du réveil (ou fin du snooze) → on mesure la distance de référence devant le HC-SR04 (médiane de 5 mesures), puis mode ALARME.
 3. En mode ALARME, à chaque tour de boucle :
    - le buzzer avance d'une note quand la durée de la note est écoulée ; toutes les 10 s la mélodie recommence (ET4.6) ;
-   - toutes les 60 ms une mesure HC-SR04 ; 2 mesures de suite < 10 cm → snooze (heure actuelle + durée de snooze) ;
+   - toutes les 60 ms une mesure HC-SR04 ; 2 mesures de suite nettement plus courtes que la référence (au moins 8 cm ou 20 % de moins, ou < 10 cm) → snooze (heure actuelle + durée de snooze) ;
    - si un bouton est enfoncé → arrêt définitif, sans attendre le relâchement.
 4. Rien n'est bloquant (pas de `delay()` dans la mélodie) : c'est ce qui permet d'arrêter l'alarme « à tout moment » (ET6.4).
+
+## Programme de debug du HC-SR04
+
+`src/debug/debug_ultrason.cpp` est un petit programme séparé (il n'est pas compilé dans le firmware) qui teste le capteur tout seul. Il affiche toutes les 100 ms, sur le moniteur série et sur l'OLED s'il est branché : la durée brute de l'écho, la distance, la référence, et « PROCHE » quand la main serait détectée par le réveil. Il signale aussi un ECHO bloqué à 1 (problème de câblage). Taper `r` dans le moniteur pour refaire la référence.
+
+Dans VS Code : choisir l'environnement **env:debug_ultrason** (barre du bas), puis Upload et Monitor. En ligne de commande : `pio run -e debug_ultrason -t upload` puis `pio device monitor`. Revenir ensuite à **env:NeuroBoardS3** pour remettre le réveil.

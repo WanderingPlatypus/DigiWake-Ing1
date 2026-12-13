@@ -101,7 +101,7 @@ Astuce de vérification : la barre des secondes doit partir du bord gauche, au m
 L'OLED peut être débranché et rebranché sans redémarrer la carte : le firmware vérifie chaque seconde s'il répond, le réinitialise dès qu'il revient (`[OLED] ecran rebranche` sur le moniteur série) et le reste du réveil continue pendant qu'il est absent. Pour ménager l'écran : au rebranchement, brancher **GND en premier**, puis VCC, puis SDA/SCL ; au débranchement, faire l'inverse (GND en dernier). Le plus sûr reste de le faire carte hors tension.
 4. Les heures s'affichent en haut de la matrice, les minutes en bas, et le petit carré du centre clignote à la seconde.
 5. Taper `test` → toutes les LEDs de la matrice s'allument 3 s.
-6. Taper `sonner` → la mélodie joue ; passer la main à moins de 10 cm → `[HC-SR04] main detectee` et snooze.
+6. Taper `sonner` → `[HC-SR04] reference = ...` puis la mélodie joue ; approcher la main du capteur → `[HC-SR04] main detectee` et snooze. Pendant la sonnerie, la distance mesurée s'affiche 2 fois par seconde.
 7. Taper `sonner` à nouveau, appuyer sur un bouton → `[Alarme] arret definitif`.
 
 ## Problèmes fréquents
@@ -113,6 +113,6 @@ L'OLED peut être débranché et rebranché sans redémarrer la carte : le firmw
 | Chiffres mélangés entre les 4 carrés | ordre des modules différent du montage choisi : corriger `TUILE_X / TUILE_Y` |
 | Matrice avec LEDs au hasard | DIN et CLK inversés, ou GND manquant |
 | L'heure repart de l'heure de compilation à chaque démarrage | pile CR2032 vide ou absente, ou fil DAT/RST débranché |
-| HC-SR04 toujours « -1 » | ECHO pas sur GPIO 14, pont diviseur mal câblé, ou VCC sur 3V3 au lieu de 5V |
+| HC-SR04 toujours « -1 » | ECHO pas sur GPIO 14, pont diviseur mal câblé, ou VCC sur 3V3 au lieu de 5V. Tester avec le programme `debug_ultrason` (voir README) |
 | Buzzer muet | buzzer actif au lieu du passif, ou mauvais sens |
 | Un bouton ne fait rien | pattes du même côté (toujours reliées) : prendre la diagonale |

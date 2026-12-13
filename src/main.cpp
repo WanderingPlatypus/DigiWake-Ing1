@@ -108,6 +108,7 @@ static void formaterHeure(char *txt, size_t n, uint8_t h, uint8_t m) {
 //  Alarme
 // ---------------------------------------------------------------------
 static void demarrerAlarme() {
+  ultrasonCalibrer();                            // distance de référence juste avant de sonner
   mode = MODE_SONNERIE;
   buzzerDemarrer(reglages.melodie);
   oledAMettreAJour = true;
@@ -318,21 +319,20 @@ static void dessinerOledMenu() {
   switch (item) {
     case ITEM_HEURE:
     case ITEM_MINUTE:
-      formaterHeure(txt, sizeof(txt), editH, editM);
-      oledTexteGrand(0, 4, txt);
-      oledTexte(0, 6, "VOIR LA MATRICE");
-      break;
     case ITEM_REVEIL_H:
-    case ITEM_REVEIL_M:
-      formaterHeure(txt, sizeof(txt), reglages.reveilH, reglages.reveilM);
+    case ITEM_REVEIL_M: {
+      bool    reglageHeure = (item == ITEM_HEURE || item == ITEM_MINUTE);
+      uint8_t h = reglageHeure ? editH : reglages.reveilH;
+      uint8_t m = reglageHeure ? editM : reglages.reveilM;
+      bool    surHeures = (item == ITEM_HEURE || item == ITEM_REVEIL_H);
+      formaterHeure(txt, sizeof(txt), h, m);
       oledTexteGrand(0, 4, txt);
-      {
-        // petit trait sous le champ en cours de réglage (caractères de 12 px)
-        uint8_t nbChiffresH = (reglages.format24h || heureAffichee(reglages.reveilH) >= 10) ? 2 : 1;
-        if (item == ITEM_REVEIL_H) oledTexte(0, 6, nbChiffresH == 2 ? "----" : "--");
-        else                       oledTexte((nbChiffresH + 1) * 12, 6, "----");
-      }
+      // petit trait sous le champ en cours de réglage (caractères de 12 px)
+      uint8_t nbChiffresH = (reglages.format24h || heureAffichee(h) >= 10) ? 2 : 1;
+      if (surHeures) oledTexte(0, 6, nbChiffresH == 2 ? "----" : "--");
+      else           oledTexte((nbChiffresH + 1) * 12, 6, "----");
       break;
+    }
     case ITEM_REVEIL_ACTIF: oledTexteGrand(0, 4, reglages.reveilActif ? "ON" : "OFF"); break;
     case ITEM_FORMAT:       oledTexteGrand(0, 4, reglages.format24h ? "24H" : "12H AM/PM"); break;
     case ITEM_MELODIE:      oledTexte(0, 4, MELODIES[reglages.melodie].nom); break;

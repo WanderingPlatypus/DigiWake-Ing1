@@ -69,23 +69,19 @@ static const Note MELO_TETRIS[] PROGMEM = {
 
 // --- Mélodie 5 : "Machine à laver" = air de fin de cycle des lave-linge Samsung,
 // arrangement de "Die Forelle" (La Truite, Schubert). Transcrit de la partition
-// fournie (La majeur). Accéléré à noire = 240 ms pour tenir en moins de 10 s (ET4.4) ~ 9,5 s ---
+// fournie (La majeur), à 100 BPM : noire = 600 ms, croche = 300 ms, double = 150 ms.
+// À ce tempo l'air complet dure ~24 s : pour respecter ET4.4 (< 10 s), on ne joue
+// que les 4 premières mesures (les 2 premières phrases) ~ 9,3 s ---
 #define MI4b 311
 #define FAd4 370
 #define SOLd4 415
 #define DOd5 554
 static const Note MELO_FORELLE[] PROGMEM = {
-  {MI4,120},                                                            // levée
-  {LA4,120},{LA4,120},{DOd5,120},{DOd5,120},{LA4,240},{MI4,120},{MI4,120},
-  {MI4,180},{MI4,60},{SI4,60},{LA4,60},{SOLd4,60},{FAd4,60},{MI4,240},{SIL,120},{MI4,120},
-  {LA4,120},{LA4,120},{DOd5,120},{DOd5,120},{LA4,240},{MI4,120},{LA4,120},
-  {SOLd4,120},{FAd4,60},{SOLd4,60},{LA4,120},{MI4b,120},{MI4,240},{SIL,120},{MI4,120},
-  {SOLd4,120},{SOLd4,120},{LA4,60},{SOLd4,60},{FAd4,60},{SOLd4,60},{LA4,240},{MI4,120},{LA4,120},
-  {SOLd4,120},{SOLd4,120},{SOLd4,60},{RE5,60},{SI4,60},{SOLd4,60},{LA4,240},{SIL,120},{LA4,120},
-  {FAd4,120},{FAd4,120},{FAd4,120},{LA4,120},{LA4,240},{MI4,120},{MI4,120},
-  {MI4,180},{MI4,60},{SI4,120},{SOLd4,120},{LA4,240},{SIL,120},{LA4,120},
-  {SOLd4,60},{FAd4,60},{FAd4,120},{FAd4,60},{LA4,60},{SOLd4,60},{SI4,60},{LA4,240},{MI4,120},{MI4,120},
-  {MI4,180},{MI4,60},{SI4,120},{SOLd4,120},{LA4,480},
+  {MI4,300},                                                            // levée
+  {LA4,300},{LA4,300},{DOd5,300},{DOd5,300},{LA4,600},{MI4,300},{MI4,300},
+  {MI4,450},{MI4,150},{SI4,150},{LA4,150},{SOLd4,150},{FAd4,150},{MI4,600},{SIL,300},{MI4,300},
+  {LA4,300},{LA4,300},{DOd5,300},{DOd5,300},{LA4,600},{MI4,300},{LA4,300},
+  {SOLd4,300},{FAd4,150},{SOLd4,150},{LA4,300},{MI4b,300},{MI4,600},
 };
 
 struct Melodie {
