@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-242.0 -79.0 740.5 1083.4" width="740" height="1083" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="13">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect x="-242.0" y="-79.0" width="740.5" height="1083.4" fill="#ffffff"/>
+<text x="-216.0" y="-49.0" font-size="15" font-weight="700" fill="#1f3b63">buzzerMettreAJour() : lecteur de mélodie non bloquant (buzzer.cpp)</text>
+<polyline points="0.0,19.0 0.0,45.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,119.0 0.0,135.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="108.0,172.2 270.0,172.2 270.0,228.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="270.0,280.2 270.0,310.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,209.2 0.0,233.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,307.6 0.0,339.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,381.8 0.0,414.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="111.5,451.0 270.0,451.0 270.0,507.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,488.0 0.0,586.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="270.0,559.0 270.0,570.2 0.0,570.2 0.0,586.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,660.2 0.0,684.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,726.2 0.0,750.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="85.0,787.2 270.0,787.2 270.0,843.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,824.2 0.0,843.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,895.2 0.0,940.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="270.0,895.2 270.0,924.4 0.0,924.4 0.0,940.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="-85.0,82.0 -216.0,82.0 -216.0,924.4 0.0,924.4 0.0,940.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="-108.0,270.6 -216.0,270.6 -216.0,924.4 0.0,924.4 0.0,940.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="355.0,336.2 472.5,336.2 472.5,924.4 0.0,924.4 0.0,940.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="86.7,623.2 472.5,623.2 472.5,924.4 0.0,924.4 0.0,940.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<rect x="-108.8" y="-19.0" width="217.5" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="4.5" text-anchor="middle">Début buzzerMettreAJour()</text>
+<polygon points="0.0,45.0 85.0,82.0 0.0,119.0 -85.0,82.0" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="78.5" text-anchor="middle">Mélodie</text><text x="0.0" y="94.5" text-anchor="middle">en cours ?</text>
+<polygon points="0.0,135.2 108.0,172.2 0.0,209.2 -108.0,172.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="168.7" text-anchor="middle">10 s depuis le début</text><text x="0.0" y="184.7" text-anchor="middle">du cycle ?</text>
+<rect x="159.2" y="228.2" width="221.7" height="52.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="270.0" y="250.7" text-anchor="middle">début de cycle = maintenant</text><text x="270.0" y="266.7" text-anchor="middle">note = 0, mélodie non finie</text>
+<polygon points="199.0,310.2 355.0,310.2 341.0,362.2 185.0,362.2" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="270.0" y="332.7" text-anchor="middle">Jouer la note 0</text><text x="270.0" y="348.7" text-anchor="middle">(ledcWriteTone)</text>
+<polygon points="0.0,233.6 108.0,270.6 0.0,307.6 -108.0,270.6" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="267.1" text-anchor="middle">Mélodie finie</text><text x="0.0" y="283.1" text-anchor="middle">(attente du cycle) ?</text>
+<rect x="-149.9" y="339.8" width="299.8" height="42.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="0.0" y="365.3" text-anchor="middle">écoulé = maintenant − début de la note</text>
+<polygon points="0.0,414.0 111.5,451.0 0.0,488.0 -111.5,451.0" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="447.5" text-anchor="middle">Pas en pause ET</text><text x="0.0" y="463.5" text-anchor="middle">écoulé ≥ 90 % durée ?</text>
+<polygon points="158.6,507.0 395.4,507.0 381.4,559.0 144.6,559.0" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="270.0" y="529.5" text-anchor="middle">Couper le son</text><text x="270.0" y="545.5" text-anchor="middle">(petite pause entre 2 notes)</text>
+<polygon points="0.0,586.2 86.7,623.2 0.0,660.2 -86.7,623.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="619.7" text-anchor="middle">écoulé ≥ durée</text><text x="0.0" y="635.7" text-anchor="middle">de la note ?</text>
+<rect x="-80.0" y="684.2" width="160.0" height="42.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="0.0" y="709.7" text-anchor="middle">note = note + 1</text>
+<polygon points="0.0,750.2 85.0,787.2 0.0,824.2 -85.0,787.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="783.7" text-anchor="middle">Dernière note</text><text x="0.0" y="799.7" text-anchor="middle">dépassée ?</text>
+<polygon points="187.0,843.2 367.0,843.2 353.0,895.2 173.0,895.2" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="270.0" y="865.7" text-anchor="middle">Silence</text><text x="270.0" y="881.7" text-anchor="middle">mélodie finie = vrai</text>
+<polygon points="-139.8,843.2 153.8,843.2 139.8,895.2 -153.8,895.2" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="0.0" y="865.7" text-anchor="middle">jouerNote : ledcWriteTone(fréquence)</text><text x="0.0" y="881.7" text-anchor="middle">début de la note = maintenant</text>
+<rect x="-65.0" y="940.4" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="963.9" text-anchor="middle">Fin</text>
+<text x="7.0" y="133.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="114.0" y="166.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="223.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="7.0" y="321.6" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="117.5" y="445.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="502.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="7.0" y="674.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="91.0" y="781.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="838.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="-91.0" y="76.0" text-anchor="end" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="-114.0" y="264.6" text-anchor="end" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="92.7" y="617.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+</svg>

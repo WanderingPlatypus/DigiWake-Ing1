@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-230.0 -79.0 1073.2 1288.4" width="1073" height="1288" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="13">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect x="-230.0" y="-79.0" width="1073.2" height="1288.4" fill="#ffffff"/>
+<text x="-204.0" y="-49.0" font-size="15" font-weight="700" fill="#1f3b63">boutonLire(b) : anti-rebond 30 ms, appui court / long / répété (boutons.cpp)</text>
+<polyline points="0.0,19.0 0.0,56.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,108.0 0.0,135.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="90.2,172.2 255.0,172.2 255.0,228.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,209.2 0.0,307.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="255.0,280.2 255.0,291.4 0.0,291.4 0.0,307.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="111.5,344.4 255.0,344.4 255.0,405.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="255.0,447.4 255.0,471.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="255.0,545.4 255.0,580.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="345.2,508.4 510.0,508.4 510.0,569.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="595.0,606.8 687.2,606.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="510.0,643.8 510.0,668.6 0.0,668.6 0.0,684.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="255.0,632.8 255.0,668.6 0.0,668.6 0.0,684.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,381.4 0.0,684.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,758.6 0.0,783.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="-97.3,721.6 -204.0,721.6 -204.0,1164.4 -65.0,1164.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="100.9,820.0 255.0,820.0 255.0,876.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="341.0,902.0 445.0,902.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,857.0 0.0,955.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="118.6,992.2 255.0,992.2 255.0,1053.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="341.0,1074.2 443.9,1074.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,1029.2 0.0,1145.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<rect x="-87.5" y="-19.0" width="174.9" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="4.5" text-anchor="middle">Début boutonLire(b)</text>
+<polygon points="-90.1,56.0 104.1,56.0 90.1,108.0 -104.1,108.0" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="0.0" y="78.5" text-anchor="middle">lu = (broche == 0)</text><text x="0.0" y="94.5" text-anchor="middle">(pull-up : 0 = appuyé)</text>
+<polygon points="0.0,135.2 90.2,172.2 0.0,209.2 -90.2,172.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="168.7" text-anchor="middle">lu ≠ dernière</text><text x="0.0" y="184.7" text-anchor="middle">lecture brute ?</text>
+<rect x="169.0" y="228.2" width="172.0" height="52.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="255.0" y="250.7" text-anchor="middle">brut = lu</text><text x="255.0" y="266.7" text-anchor="middle">tChange = maintenant</text>
+<polygon points="0.0,307.4 111.5,344.4 0.0,381.4 -111.5,344.4" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="340.9" text-anchor="middle">brut ≠ état stable ET</text><text x="0.0" y="356.9" text-anchor="middle">stable depuis 30 ms ?</text>
+<rect x="175.0" y="405.4" width="160.0" height="42.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="255.0" y="430.9" text-anchor="middle">état = brut</text>
+<polygon points="255.0,471.4 345.2,508.4 255.0,545.4 164.8,508.4" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="255.0" y="504.9" text-anchor="middle">Bouton vient</text><text x="255.0" y="520.9" text-anchor="middle">d&#x27;être appuyé ?</text>
+<rect x="172.6" y="580.8" width="164.9" height="52.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="255.0" y="603.3" text-anchor="middle">tAppui = maintenant</text><text x="255.0" y="619.3" text-anchor="middle">longEnvoyé = faux</text>
+<polygon points="510.0,569.8 595.0,606.8 510.0,643.8 425.0,606.8" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="510.0" y="603.3" text-anchor="middle">Appui long</text><text x="510.0" y="619.3" text-anchor="middle">déjà envoyé ?</text>
+<rect x="687.2" y="587.8" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="752.2" y="611.3" text-anchor="middle">Retour COURT</text>
+<polygon points="0.0,684.6 97.3,721.6 0.0,758.6 -97.3,721.6" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="718.1" text-anchor="middle">Bouton maintenu</text><text x="0.0" y="734.1" text-anchor="middle">(état = appuyé) ?</text>
+<polygon points="0.0,783.0 100.9,820.0 0.0,857.0 -100.9,820.0" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="816.5" text-anchor="middle">Long pas envoyé ET</text><text x="0.0" y="832.5" text-anchor="middle">appuyé ≥ 800 ms ?</text>
+<rect x="169.0" y="876.0" width="172.0" height="52.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="255.0" y="898.5" text-anchor="middle">longEnvoyé = vrai</text><text x="255.0" y="914.5" text-anchor="middle">tRépète = maintenant</text>
+<rect x="445.0" y="883.0" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="510.0" y="906.5" text-anchor="middle">Retour LONG</text>
+<polygon points="0.0,955.2 118.6,992.2 0.0,1029.2 -118.6,992.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="988.7" text-anchor="middle">Long envoyé ET</text><text x="0.0" y="1004.7" text-anchor="middle">150 ms depuis tRépète ?</text>
+<rect x="169.0" y="1053.2" width="172.0" height="42.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="255.0" y="1078.7" text-anchor="middle">tRépète = maintenant</text>
+<rect x="443.9" y="1055.2" width="132.3" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="510.0" y="1078.7" text-anchor="middle">Retour RÉPÉTÉ</text>
+<rect x="-65.0" y="1145.4" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="1168.9" text-anchor="middle">Retour AUCUN</text>
+<text x="96.2" y="166.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="223.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="117.5" y="338.4" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="262.0" y="559.4" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="351.2" y="502.4" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="601.0" y="600.8" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="517.0" y="657.8" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="395.4" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="7.0" y="772.6" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="-103.3" y="715.6" text-anchor="end" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="106.9" y="814.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="871.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="124.6" y="986.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="1043.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-226.0 -79.0 616.5 804.6" width="617" height="805" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="13">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect x="-226.0" y="-79.0" width="616.5" height="804.6" fill="#ffffff"/>
+<text x="-200.0" y="-49.0" font-size="15" font-weight="700" fill="#1f3b63">oledEnvoyer() : envoi du buffer à l&#x27;écran par I2C (oled.cpp)</text>
+<polyline points="0.0,19.0 0.0,51.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="90.2,82.0 210.0,82.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,113.0 0.0,138.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,190.0 0.0,216.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,258.8 0.0,288.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="85.0,319.8 210.0,319.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,350.8 0.0,384.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,436.0 0.0,469.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="85.0,500.2 275.0,500.2 275.0,556.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="275.0,624.4 275.0,661.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,531.2 0.0,569.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="-80.0,590.4 -200.0,590.4 -200.0,319.8 -85.0,319.8" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<rect x="-87.5" y="-19.0" width="174.9" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="4.5" text-anchor="middle">Début oledEnvoyer()</text>
+<polygon points="0.0,51.0 90.2,82.0 0.0,113.0 -90.2,82.0" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="86.5" text-anchor="middle">Écran présent ?</text>
+<rect x="210.0" y="63.0" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="275.0" y="86.5" text-anchor="middle">Fin</text>
+<polygon points="-129.1,138.0 143.1,138.0 129.1,190.0 -143.1,190.0" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="0.0" y="160.5" text-anchor="middle">Commandes I2C : colonnes 0 à 127,</text><text x="0.0" y="176.5" text-anchor="middle">pages 0 à 7</text>
+<rect x="-80.0" y="216.8" width="160.0" height="42.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="0.0" y="242.3" text-anchor="middle">i = 0</text>
+<polygon points="0.0,288.8 85.0,319.8 0.0,350.8 -85.0,319.8" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="324.3" text-anchor="middle">i &lt; 1024 ?</text>
+<rect x="210.0" y="300.8" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="275.0" y="324.3" text-anchor="middle">Fin</text>
+<polygon points="-129.1,384.0 143.1,384.0 129.1,436.0 -143.1,436.0" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="0.0" y="406.5" text-anchor="middle">Envoyer 16 octets</text><text x="0.0" y="422.5" text-anchor="middle">(0x40 + buffer[i] à buffer[i+15])</text>
+<polygon points="0.0,469.2 85.0,500.2 0.0,531.2 -85.0,500.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="504.7" text-anchor="middle">Erreur I2C ?</text>
+<rect x="185.4" y="556.4" width="179.1" height="68.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="275.0" y="578.9" text-anchor="middle">présent = faux</text><text x="275.0" y="594.9" text-anchor="middle">redémarrer le bus I2C</text><text x="275.0" y="610.9" text-anchor="middle">message série</text>
+<rect x="210.0" y="661.6" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="275.0" y="685.1" text-anchor="middle">Fin</text>
+<rect x="-80.0" y="569.4" width="160.0" height="42.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="0.0" y="594.9" text-anchor="middle">i = i + 16</text>
+<text x="96.2" y="76.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="7.0" y="127.0" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="91.0" y="313.8" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="7.0" y="364.8" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="91.0" y="494.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="545.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+</svg>

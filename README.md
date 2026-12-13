@@ -67,6 +67,24 @@ Au milieu (les 2 lignes centrales, 32 LEDs) : les 4 LEDs du centre clignotent à
 
 Dans VS Code : choisir l'environnement **env:debug_ultrason** (barre du bas), puis Upload et Monitor. En ligne de commande : `pio run -e debug_ultrason -t upload` puis `pio device monitor`. Revenir ensuite à **env:NeuroBoardS3** pour remettre le réveil.
 
+## Tests unitaires des modules logiciels (soutenance 2)
+
+Chaque module a son programme de test dans `src/tests/` et son environnement PlatformIO. Le programme appelle les vraies fonctions du module et écrit `OK` / `ECHEC` sur le moniteur série, puis un bilan `MODULE VALIDE` ou `MODULE NON VALIDE`.
+
+| Environnement | Module testé | Tests |
+|---|---|---|
+| `test_horloge` | `horloge.cpp` (RTC) | init, comptage pendant une coupure, précision sur 10 s, écriture/relecture, passage de minuit |
+| `test_matrice` | `matrice.cpp` | 256 LEDs, 10 chiffres, barre des secondes, indicateurs, durée d'envoi, démo accélérée |
+| `test_boutons` | `boutons.cpp` | 5 appuis = 5 COURT, LONG à 800 ms, REPETE toutes les 150 ms |
+| `test_oled` | `oled.cpp` | présence 0x3C, durée d'envoi, mires, branchement à chaud |
+| `test_buzzer` | `buzzer.cpp` + `melodies.h` | fréquences (oscilloscope), durées < 10 s, mélodies en Flash, non bloquant, relance à 10 s, arrêt |
+| `test_ultrason` | `ultrason.cpp` | câblage, précision à 10/20/50/100 cm, timeout, détection de la main |
+| `test_reglages` | `reglages.cpp` | écriture/relecture, valeurs incohérentes corrigées, conservation après coupure |
+
+Exemple : `pio run -e test_horloge -t upload` puis `pio device monitor` (dans VS Code : choisir `env:test_horloge` en bas). Revenir ensuite à `env:NeuroBoardS3`.
+
+Le dossier complet (algorigrammes, protocoles, tableaux de preuves) est dans [`docs/DigiWake_modules_logiciels.pdf`](docs/DigiWake_modules_logiciels.pdf), les algorigrammes en images dans [`docs/algorigrammes/`](docs/algorigrammes).
+
 ## Contenu du dépôt
 
 | Dossier | Contenu |
@@ -74,6 +92,8 @@ Dans VS Code : choisir l'environnement **env:debug_ultrason** (barre du bas), pu
 | racine (`src/`, `include/`, `platformio.ini`) | firmware PlatformIO du réveil |
 | [`CABLAGE.md`](CABLAGE.md) | câblage de tous les modules |
 | [`docs/DigiWake_mode_emploi.pdf`](docs/DigiWake_mode_emploi.pdf) | mode d'emploi illustré (sources de génération dans `docs/mode_emploi_sources/`) |
+| [`docs/DigiWake_modules_logiciels.pdf`](docs/DigiWake_modules_logiciels.pdf) | modules logiciels (soutenance 2) : algorigrammes, protocoles de test, tableaux de preuves ; images dans `docs/algorigrammes/`, sources dans `docs/modules_logiciels_sources/` |
+| [`src/tests/`](src/tests) | programmes de test unitaire des modules logiciels (un environnement PlatformIO par module) |
 | [`docs/tests_unitaires.md`](docs/tests_unitaires.md) | protocoles et codes des 6 tests unitaires (soutenance 1) |
 | [`kicad/`](kicad) | un projet KiCad 7 par bloc (RTC, matrice, réglages, OLED, buzzer, HC-SR04), aperçus PDF dans `kicad/pdf/` |
 | [`boitier_3d/`](boitier_3d) | boîtier imprimable : modèle OpenSCAD paramétrique, STL et aperçus |

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-165.9 -79.0 570.9 804.6" width="571" height="805" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="13">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect x="-165.9" y="-79.0" width="570.9" height="804.6" fill="#ffffff"/>
+<text x="-139.9" y="-49.0" font-size="15" font-weight="700" fill="#1f3b63">horlogeInit() : démarrage de la RTC DS1302 (horloge.cpp)</text>
+<polyline points="0.0,19.0 0.0,56.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,108.0 0.0,135.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="85.0,172.2 250.0,172.2 250.0,233.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,209.2 0.0,299.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="250.0,275.2 250.0,283.2 0.0,283.2 0.0,299.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="85.0,336.2 250.0,336.2 250.0,397.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,373.2 0.0,471.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="250.0,439.2 250.0,455.4 0.0,455.4 0.0,471.4" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="139.9,508.4 250.0,508.4 250.0,572.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,545.4 0.0,661.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="250.0,624.6 250.0,645.6 0.0,645.6 0.0,661.6" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<rect x="-87.5" y="-19.0" width="174.9" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="4.5" text-anchor="middle">Début horlogeInit()</text>
+<rect x="-122.4" y="56.0" width="244.8" height="52.0" fill="#efe8f8" stroke="#3d2a63" stroke-width="1.6"/><line x1="-113.4" y1="56.0" x2="-113.4" y2="108.0" stroke="#3d2a63" stroke-width="1.4"/><line x1="113.4" y1="56.0" x2="113.4" y2="108.0" stroke="#3d2a63" stroke-width="1.4"/><text x="0.0" y="78.5" text-anchor="middle">rtc.Begin() : liaison 3 fils</text><text x="0.0" y="94.5" text-anchor="middle">DAT 48 / CLK 45 / RST 47</text>
+<polygon points="0.0,135.2 85.0,172.2 0.0,209.2 -85.0,172.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="168.7" text-anchor="middle">RTC protégée</text><text x="0.0" y="184.7" text-anchor="middle">en écriture ?</text>
+<polygon points="163.4,233.2 350.5,233.2 336.5,275.2 149.4,275.2" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="250.0" y="258.7" text-anchor="middle">Retirer la protection</text>
+<polygon points="0.0,299.2 85.0,336.2 0.0,373.2 -85.0,336.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="332.7" text-anchor="middle">Oscillateur</text><text x="0.0" y="348.7" text-anchor="middle">arrêté ?</text>
+<polygon points="159.9,397.2 354.1,397.2 340.1,439.2 145.9,439.2" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="250.0" y="422.7" text-anchor="middle">Démarrer l&#x27;oscillateur</text>
+<polygon points="0.0,471.4 139.9,508.4 0.0,545.4 -139.9,508.4" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="504.9" text-anchor="middle">Heure invalide ou plus</text><text x="0.0" y="520.9" text-anchor="middle">ancienne que la compilation ?</text>
+<polygon points="135.1,572.6 378.9,572.6 364.9,624.6 121.1,624.6" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="250.0" y="595.1" text-anchor="middle">Écrire l&#x27;heure de compilation</text><text x="250.0" y="611.1" text-anchor="middle">message sur le moniteur série</text>
+<rect x="-65.0" y="661.6" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="685.1" text-anchor="middle">Fin</text>
+<text x="91.0" y="166.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="223.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="91.0" y="330.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="387.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="145.9" y="502.4" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+<text x="7.0" y="559.4" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+</svg>
