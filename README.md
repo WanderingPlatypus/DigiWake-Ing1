@@ -1,6 +1,6 @@
 # DigiWake – Firmware complet
 
-**Version : 1.2** (affichée au démarrage sur le moniteur série, définie par `DIGIWAKE_VERSION` dans `include/config.h`)
+**Version : 1.3** (affichée au démarrage sur le moniteur série, définie par `DIGIWAKE_VERSION` dans `include/config.h`)
 
 Réveil sur NeuroBoard-S3 (ESP32-S3) : RTC DS1302, 4 matrices MAX7219 en carré 2×2 (16×16), 2 boutons, OLED SSD1306, buzzer passif, HC-SR04.
 Le câblage est expliqué dans **[CABLAGE.md](CABLAGE.md)**.
@@ -67,6 +67,13 @@ Au milieu (les 2 lignes centrales, 32 LEDs) : les 4 LEDs du centre clignotent à
 
 Dans VS Code : choisir l'environnement **env:debug_ultrason** (barre du bas), puis Upload et Monitor. En ligne de commande : `pio run -e debug_ultrason -t upload` puis `pio device monitor`. Revenir ensuite à **env:NeuroBoardS3** pour remettre le réveil.
 
-## Schémas électriques (KiCad)
+## Contenu du dépôt
 
-Le dossier [`kicad/`](kicad) contient un projet KiCad 7 par bloc (RTC, matrice, réglages, OLED, buzzer, HC-SR04), et leurs aperçus PDF dans [`kicad/pdf/`](kicad/pdf).
+| Dossier | Contenu |
+|---|---|
+| racine (`src/`, `include/`, `platformio.ini`) | firmware PlatformIO du réveil |
+| [`CABLAGE.md`](CABLAGE.md) | câblage de tous les modules |
+| [`docs/DigiWake_mode_emploi.pdf`](docs/DigiWake_mode_emploi.pdf) | mode d'emploi illustré (sources de génération dans `docs/mode_emploi_sources/`) |
+| [`docs/tests_unitaires.md`](docs/tests_unitaires.md) | protocoles et codes des 6 tests unitaires (soutenance 1) |
+| [`kicad/`](kicad) | un projet KiCad 7 par bloc (RTC, matrice, réglages, OLED, buzzer, HC-SR04), aperçus PDF dans `kicad/pdf/` |
+| [`boitier_3d/`](boitier_3d) | boîtier imprimable : modèle OpenSCAD paramétrique, STL et aperçus |
