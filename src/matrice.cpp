@@ -202,10 +202,10 @@ void matriceRafraichir() {
     allumer(7, LIGNE_BARRE_2); allumer(8, LIGNE_BARRE_2);
   }
 
-  // Réveil activé : pixels du coin haut-gauche (clignotent pendant un snooze) (ET5.2)
-  if (aff.cloche && !(aff.clocheClignote && demi)) { allumer(0, 0); allumer(0, 1); }
-  // PM en mode 12h : pixels du coin haut-droit
-  if (aff.pm) { allumer(15, 0); allumer(15, 1); }
+  // Réveil activé : pixel du coin haut-gauche (clignotent pendant un snooze) (ET5.2)
+  if (aff.cloche && !(aff.clocheClignote && demi)) { allumer(0, 0); }
+  // PM en mode 12h : pixel du coin haut-droit
+  if (aff.pm) { allumer(15, 0); }
 
   // Conversion de l'image 16x16 vers les 4 modules de la chaîne.
   // fb[] = l'ancien bandeau 32x8 : colonnes 8k..8k+7 = module k (0 = gauche).
