@@ -66,3 +66,7 @@ Au milieu (les 2 lignes centrales, 32 LEDs) : les 4 LEDs du centre clignotent à
 `src/debug/debug_ultrason.cpp` est un petit programme séparé (il n'est pas compilé dans le firmware) qui teste le capteur tout seul. Il affiche toutes les 100 ms, sur le moniteur série et sur l'OLED s'il est branché : la durée brute de l'écho, la distance, la référence, et « PROCHE » quand la main serait détectée par le réveil. Il signale aussi un ECHO bloqué à 1 (problème de câblage). Taper `r` dans le moniteur pour refaire la référence.
 
 Dans VS Code : choisir l'environnement **env:debug_ultrason** (barre du bas), puis Upload et Monitor. En ligne de commande : `pio run -e debug_ultrason -t upload` puis `pio device monitor`. Revenir ensuite à **env:NeuroBoardS3** pour remettre le réveil.
+
+## Schémas électriques (KiCad)
+
+Le dossier [`kicad/`](kicad) contient un projet KiCad 7 par bloc (RTC, matrice, réglages, OLED, buzzer, HC-SR04), et leurs aperçus PDF dans [`kicad/pdf/`](kicad/pdf).
