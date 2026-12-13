@@ -1,5 +1,7 @@
 # DigiWake – Firmware complet
 
+**Version : 1.0.0** (affichée au démarrage sur le moniteur série, définie par `DIGIWAKE_VERSION` dans `include/config.h`)
+
 Réveil sur NeuroBoard-S3 (ESP32-S3) : RTC DS1302, 4 matrices MAX7219 en carré 2×2 (16×16), 2 boutons, OLED SSD1306, buzzer passif, HC-SR04.
 Le câblage est expliqué dans **[CABLAGE.md](CABLAGE.md)**.
 

@@ -396,7 +396,7 @@ static void gererSerie() {
 void setup() {
   Serial.begin(115200);
   delay(200);
-  Serial.println("\n=== DigiWake ===");
+  Serial.println("\n=== DigiWake v" DIGIWAKE_VERSION " ===");
 
   // Chaque étape est affichée : si le démarrage se bloque, le dernier message dit où
   Serial.println("[1/7] reglages");  reglagesCharger();

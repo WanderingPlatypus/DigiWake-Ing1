@@ -7,6 +7,9 @@
 #pragma once
 #include <Arduino.h>
 
+// ---------- Version du firmware ----------
+#define DIGIWAKE_VERSION "1.0.0"
+
 // ---------- Matrice 4 x MAX7219 (SPI logiciel, sortie seule) ----------
 #define MATRICE_DIN    39
 #define MATRICE_CLK    40
