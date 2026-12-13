@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-119.5 -79.0 796.0 460.2" width="796" height="460" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="13">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect x="-119.5" y="-79.0" width="796.0" height="460.2" fill="#ffffff"/>
+<text x="-93.5" y="-49.0" font-size="15" font-weight="700" fill="#1f3b63">Module réglages : sauvegarde en Flash (reglages.cpp)</text>
+<polyline points="0.0,19.0 0.0,56.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,108.0 0.0,135.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="85.0,172.2 250.0,172.2 250.0,228.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="0.0,209.2 0.0,317.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="250.0,280.2 250.0,301.2 0.0,301.2 0.0,317.2" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="550.0,19.0 550.0,56.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<polyline points="550.0,108.0 550.0,145.0" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+<rect x="-87.5" y="-19.0" width="174.9" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="4.5" text-anchor="middle">Début du chargement</text>
+<polygon points="-79.5,56.0 93.5,56.0 79.5,108.0 -93.5,108.0" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="0.0" y="78.5" text-anchor="middle">Lire les 6 réglages</text><text x="0.0" y="94.5" text-anchor="middle">dans la Flash (NVS)</text>
+<polygon points="0.0,135.2 85.0,172.2 0.0,209.2 -85.0,172.2" fill="#fff4d1" stroke="#6b4e00" stroke-width="1.6"/><text x="0.0" y="168.7" text-anchor="middle">Valeurs dans</text><text x="0.0" y="184.7" text-anchor="middle">les limites ?</text>
+<rect x="170.0" y="228.2" width="160.0" height="52.0" fill="#ffffff" stroke="#222222" stroke-width="1.6"/><text x="250.0" y="250.7" text-anchor="middle">Remettre la valeur</text><text x="250.0" y="266.7" text-anchor="middle">par défaut</text>
+<rect x="-65.0" y="317.2" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="0.0" y="340.7" text-anchor="middle">Fin</text>
+<rect x="451.9" y="-19.0" width="196.2" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="550.0" y="4.5" text-anchor="middle">Début de la sauvegarde</text>
+<polygon points="463.4,56.0 650.5,56.0 636.5,108.0 449.4,108.0" fill="#e4f3e8" stroke="#1f5130" stroke-width="1.6"/><text x="550.0" y="78.5" text-anchor="middle">Écrire les 6 réglages</text><text x="550.0" y="94.5" text-anchor="middle">dans la Flash (NVS)</text>
+<rect x="485.0" y="145.0" width="130.0" height="38.0" rx="19.0" fill="#dfe8f5" stroke="#1f3b63" stroke-width="1.6"/><text x="550.0" y="168.5" text-anchor="middle">Fin</text>
+<text x="91.0" y="166.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Non</text>
+<text x="7.0" y="223.2" text-anchor="start" font-size="12" font-weight="700" fill="#8a1c1c">Oui</text>
+</svg>
