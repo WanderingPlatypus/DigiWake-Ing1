@@ -31,7 +31,7 @@ void setup() {
   Serial.begin(115200);
   delay(500);
   Serial.println("\n=== DigiWake - debug HC-SR04 ===");
-  Serial.printf("TRIG = GPIO %d, ECHO = GPIO %d (via pont 1k/2k), seuil %.0f cm, ecart %.0f cm\n",
+  Serial.printf("TRIG = GPIO %d, ECHO = GPIO %d (direct, HC-SR04 en 3,3 V), seuil %.0f cm, ecart %.0f cm\n",
                 US_TRIG, US_ECHO, US_SEUIL_CM, US_ECART_CM);
   Serial.println("Commandes : r = refaire la reference");
   ultrasonInit();

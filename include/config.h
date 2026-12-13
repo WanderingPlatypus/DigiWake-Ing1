@@ -56,7 +56,7 @@
 
 // ---------- HC-SR04 ----------
 #define US_TRIG        13
-#define US_ECHO        14      // via pont diviseur 1 kΩ / 2 kΩ (5 V -> 3,3 V)
+#define US_ECHO        14      // en direct : HC-SR04 alimenté en 3,3 V, ECHO sort en 3,3 V
 #define US_SEUIL_CM    10.0f   // à moins de 10 cm : toujours considéré comme une main
 #define US_ECART_CM     8.0f   // la main doit être au moins 8 cm plus près que la référence
 #define US_PORTEE_SANS_REF_CM 150.0f // si aucune référence (rien devant) : tout objet < 1,5 m

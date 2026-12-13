@@ -7,10 +7,10 @@ Carte : **NeuroBoard-S3 (ESP32-S3)**. Les broches sont celles des schémas KiCad
 1. **Débrancher l'USB** pendant le câblage.
 2. **Toutes les masses ensemble** : chaque module a son GND relié à un GND de la NeuroBoard. Le plus simple : relier un GND de la carte à la ligne bleue (−) de la breadboard, et brancher tous les GND dessus.
 3. Deux rails d'alimentation sur la breadboard :
-   - rail **5V** (broche 5V / VBUS de la carte) → matrice + HC-SR04 ;
-   - rail **3V3** (broche 3V3 de la carte) → RTC + OLED.
+   - rail **5V** (broche 5V / VBUS de la carte) → matrice ;
+   - rail **3V3** (broche 3V3 de la carte) → RTC + OLED + HC-SR04.
    Ne jamais mélanger les deux rails.
-4. Les entrées de l'ESP32-S3 acceptent **3,3 V maximum** : c'est pour ça que l'ECHO du HC-SR04 (5 V) passe par un pont diviseur.
+4. Les entrées de l'ESP32-S3 acceptent **3,3 V maximum** : c'est pour ça que le HC-SR04 est alimenté en **3,3 V** (son ECHO sort alors en 3,3 V, voir plus bas).
 
 ## Tableau récapitulatif
 
@@ -36,24 +36,23 @@ Carte : **NeuroBoard-S3 (ESP32-S3)**. Les broches sont celles des schémas KiCad
 | | patte 2 (diagonale) | GND | |
 | **Buzzer passif** | + (patte longue) | **GPIO 18** | bien le **passif** (l'actif ne joue pas de notes) |
 | | − | GND | |
-| **HC-SR04** | VCC | **5V** | |
+| **HC-SR04** | VCC | **3V3** | testé : fonctionne en 3,3 V |
 | | GND | GND | |
 | | TRIG | **GPIO 13** | direct (3,3 V suffit pour déclencher) |
-| | ECHO | **GPIO 14 via pont diviseur** | voir ci-dessous |
+| | ECHO | **GPIO 14** | direct, sans pont diviseur (voir ci-dessous) |
 
 ## Détail des montages délicats
 
-### Pont diviseur de l'ECHO (HC-SR04)
+### HC-SR04 alimenté en 3,3 V (ECHO en direct)
 
 ```
-ECHO (5 V) ──[ 1 kΩ ]──┬──── GPIO 14
-                       │
-                    [ 2 kΩ ]
-                       │
-                      GND
+3V3 ──── VCC   HC-SR04
+GND ──── GND
+GPIO 13 ── TRIG
+GPIO 14 ── ECHO   (fil direct, pas de résistance)
 ```
-Tension sur GPIO 14 = 5 × 2k / (1k + 2k) ≈ **3,3 V**. Sans ce pont, l'entrée de l'ESP32 risque d'être abîmée.
-Pas de résistance 2 kΩ ? Mettre deux 1 kΩ en série.
+La sortie ECHO monte à la tension d'alimentation du capteur : alimenté en 3,3 V, il renvoie donc du **3,3 V**, que l'ESP32-S3 accepte sans risque. Pas besoin de pont diviseur.
+⚠️ Si un jour le HC-SR04 est remis en **5 V** (certains modules ont une portée plus courte ou instable en 3,3 V), il faut **remettre un pont diviseur** sur ECHO (1 kΩ en série puis 2 kΩ vers GND, ce qui ramène 5 V à ≈ 3,3 V), sinon GPIO 14 risque d'être abîmé.
 
 ### Boutons poussoirs 4 pattes (12×12 ou 6×6)
 
@@ -113,6 +112,6 @@ L'OLED peut être débranché et rebranché sans redémarrer la carte : le firmw
 | Chiffres mélangés entre les 4 carrés | ordre des modules différent du montage choisi : corriger `TUILE_X / TUILE_Y` |
 | Matrice avec LEDs au hasard | DIN et CLK inversés, ou GND manquant |
 | L'heure repart de l'heure de compilation à chaque démarrage | pile CR2032 vide ou absente, ou fil DAT/RST débranché |
-| HC-SR04 toujours « -1 » | ECHO pas sur GPIO 14, pont diviseur mal câblé, ou VCC sur 3V3 au lieu de 5V. Tester avec le programme `debug_ultrason` (voir README) |
+| HC-SR04 toujours « -1 » | ECHO pas sur GPIO 14, TRIG/ECHO inversés, ou VCC/GND débranché. Tester avec le programme `debug_ultrason` (voir README) |
 | Buzzer muet | buzzer actif au lieu du passif, ou mauvais sens |
 | Un bouton ne fait rien | pattes du même côté (toujours reliées) : prendre la diagonale |
