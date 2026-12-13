@@ -28,7 +28,7 @@ MODULES = [
                ("horlogeRegler(t)", "écrit une date et une heure complètes"),
                ("horlogeReglerHeureMinute(h, m)", "change l'heure en gardant la date (menu)"),
                ("horlogeValide()", "vrai si la RTC contient une heure valide")],
-    algos=["horloge_init", "horloge_lecture"],
+    algos=["horloge"],
     env="test_horloge",
     objectif="Vérifier que le module lit et écrit correctement l'heure dans le DS1302, que l'heure avance à la bonne vitesse et qu'elle continue à être comptée quand la carte n'est plus alimentée.",
     materiel="NeuroBoard-S3, module DS1302 avec pile CR2032 (CLK 45, DAT 48, RST 47), câble USB, chronomètre (téléphone).",
@@ -59,7 +59,7 @@ MODULES = [
                ("matriceReinit()", "renvoie la configuration des MAX7219 toutes les 2 s (auto-réparation)"),
                ("matriceTest(on)", "allume toutes les LEDs (mode test du MAX7219)"),
                ("matriceImage()", "donne l'image 16 × 16 actuelle (utilisée par le test)")],
-    algos=["matrice_afficher", "matrice_rafraichir"],
+    algos=["matrice"],
     env="test_matrice",
     objectif="Vérifier que le module allume les bonnes LEDs : chiffres, barre des secondes et indicateurs, que l'image est envoyée rapidement, et que l'animation est fluide.",
     materiel="NeuroBoard-S3, 4 matrices MAX7219 en carré (alimentation 5 V), câble USB, téléphone pour filmer.",
@@ -88,7 +88,7 @@ MODULES = [
     fonctions=[("boutonsInit()", "met GPIO 1 et GPIO 2 en entrée avec pull-up"),
                ("boutonLire(b)", "à appeler à chaque tour : renvoie AUCUN, COURT, LONG ou REPETE"),
                ("boutonAppuye(b)", "état stable du bouton (après anti-rebond)")],
-    algos=["boutons_lire"],
+    algos=["boutons"],
     env="test_boutons",
     objectif="Vérifier que chaque appui donne exactement un événement malgré les rebonds, et que les durées 30 ms / 800 ms / 150 ms sont respectées.",
     materiel="NeuroBoard-S3, BTN1 sur GPIO 1, BTN2 sur GPIO 2 (vers GND), câble USB.",
@@ -114,7 +114,7 @@ MODULES = [
                ("oledSurveiller(t)", "1 fois par seconde : détecte un débranchement / rebranchement"),
                ("oledEffacer(), oledTexte(), oledTexteGrand(), oledInverserPage()", "dessinent dans le buffer"),
                ("oledEnvoyer()", "envoie le buffer à l'écran")],
-    algos=["oled_init", "oled_envoyer", "oled_surveiller"],
+    algos=["oled"],
     env="test_oled",
     objectif="Vérifier que l'écran répond, que l'image complète est transmise sans erreur et assez vite, que les textes sont lisibles et que le branchement à chaud fonctionne.",
     materiel="NeuroBoard-S3, OLED SSD1306 (VCC 3,3 V, SDA 8, SCL 9), câble USB, téléphone pour les photos.",
@@ -143,7 +143,7 @@ MODULES = [
                ("buzzerMettreAJour()", "fait avancer la mélodie (à appeler très souvent)"),
                ("buzzerArreter()", "silence immédiat"),
                ("buzzerBip(f, ms)", "bip court de confirmation (réveil ON / OFF)")],
-    algos=["buzzer_maj", "buzzer_demarrer"],
+    algos=["buzzer"],
     env="test_buzzer",
     objectif="Vérifier la fréquence produite, la durée des mélodies (< 10 s), leur rangement en Flash, la lecture non bloquante, la relance toutes les 10 s et l'arrêt immédiat.",
     materiel="NeuroBoard-S3, buzzer passif sur GPIO 18, oscilloscope (sonde sur GPIO 18, masse sur GND), câble USB.",
@@ -176,7 +176,7 @@ MODULES = [
                ("ultrasonMesurerCm()", "une mesure en cm, −1 si pas d'écho (timeout 25 ms)"),
                ("ultrasonCalibrer()", "mesure la distance de référence (médiane de 5)"),
                ("ultrasonMainDetectee()", "vrai si une main est détectée (1 mesure toutes les 60 ms)")],
-    algos=["ultrason_mesure", "ultrason_calibrer", "ultrason_detection"],
+    algos=["ultrason"],
     env="test_ultrason",
     objectif="Vérifier le câblage, la précision des distances mesurées, que la mesure ne bloque jamais longtemps le programme, et que la main est détectée sans fausse détection.",
     materiel="NeuroBoard-S3, HC-SR04 alimenté en 3,3 V (TRIG 13, ECHO 14), règle ou mètre, un carton plat comme obstacle, câble USB.",
@@ -230,7 +230,7 @@ MAIN = dict(
                ("gererBoutons()", "action des boutons selon le mode"),
                ("snoozer(), arreterAlarme()", "main = snooze, bouton = arrêt définitif"),
                ("gererSerie()", "commandes AAAA-MM-JJ HH:MM:SS, sonner, etat, test")],
-    algos=["main_setup", "main_loop", "main_verifier_alarme", "main_gerer_boutons"],
+    algos=["main"],
     env="NeuroBoardS3 (firmware complet)",
     objectif="Vérifier, avec tous les modules branchés et le vrai firmware, l'enchaînement des modes : démarrage, réglages, déclenchement de l'alarme, snooze par la main, arrêt par un bouton.",
     materiel="Montage complet, câble USB, moniteur série, téléphone pour filmer.",
@@ -338,7 +338,7 @@ def section(m, num_mod, compteur):
            "".join(f"<tr><td><code>{e(f)}</code></td><td>{e(r)}</td></tr>" for f, r in m["fonctions"]) + "</table></div>"]
     for nom in m["algos"]:
         compteur[0] += 1
-        out.append(f'<div class="page"><h3>{num_mod}.{m["algos"].index(nom)+1} Algorigramme</h3>{figure(nom, compteur[0])}</div>')
+        out.append(f'<div class="page"><h3>Algorigramme du module</h3>{figure(nom, compteur[0])}</div>')
     out.append('<div class="page">')
     out.append(f'<h3>Protocole de test unitaire</h3>')
     out.append(f'<p><b>Objectif.</b> {e(m["objectif"])}</p>')
@@ -368,13 +368,14 @@ Chaque module a son propre programme de test PlatformIO qui appelle les vraies f
 
 recap = "".join(
     f"<tr><td>{i+1}</td><td>{e(m['titre'])}</td><td><code>{e(m['fichiers'].replace('src/', ''))}</code></td>"
-    f"<td>{len(m['algos'])}</td><td>{len(m['tests'])}</td><td><code>{e(m['env'])}</code></td></tr>"
+    f"<td>{len(m['tests'])}</td><td><code>{e(m['env'])}</code></td></tr>"
     for i, m in enumerate(TOUS))
 pages.append(f"""<div class="page"><h2>Organisation du logiciel</h2>
 <p>Le firmware est découpé en modules : un fichier <code>.h</code> (ce que le module sait faire) et un fichier
 <code>.cpp</code> (comment il le fait) par composant. <code>main.cpp</code> ne contient que la logique du réveil et
 appelle les modules. Toutes les broches sont dans <code>include/config.h</code>.</p>
-<table><tr><th>#</th><th>Module</th><th>Fichiers</th><th>Algo.</th><th>Tests</th><th>Programme de test</th></tr>{recap}</table>
+<table><tr><th>#</th><th>Module</th><th>Fichiers</th><th>Tests</th><th>Programme de test</th></tr>{recap}</table>
+<p class="small">Un algorigramme par module, qui résume le fonctionnement du code. La version détaillée (18 algorigrammes, un par fonction) est dans <code>docs/algorigrammes/detailles/</code>, utile pour répondre aux questions.</p>
 <p class="small">Le module <code>melodies.h</code> ne contient que des données (5 tableaux constants de notes) : il est testé avec le buzzer (tests T2 et T3).</p>
 <h3>Symboles utilisés dans les algorigrammes (norme ISO 5807)</h3>{legende()}
 </div>""")
@@ -425,7 +426,7 @@ synth = "".join(
 pages.append(f"""<div class="page"><h2>Synthèse de validation des modules</h2>
 <table class="res"><tr><th>Module</th><th>Nb de tests</th><th style="width:45mm">Tests OK / total</th><th>Module validé</th></tr>{synth}</table>
 <p class="small">Algorigrammes générés à partir de <code>docs/modules_logiciels_sources/algorigrammes.py</code>
-(images PNG et SVG dans <code>docs/algorigrammes/</code>). Programmes de test : <code>src/tests/</code>.</p></div>""")
+(images PNG et SVG dans <code>docs/algorigrammes/</code>, version détaillée dans <code>docs/algorigrammes/detailles/</code>). Programmes de test : <code>src/tests/</code>.</p></div>""")
 
 doc = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>DigiWake - Modules logiciels</title>
 <style>{CSS}</style></head><body>{''.join(pages)}</body></html>"""

@@ -83,7 +83,7 @@ Chaque module a son programme de test dans `src/tests/` et son environnement Pla
 
 Exemple : `pio run -e test_horloge -t upload` puis `pio device monitor` (dans VS Code : choisir `env:test_horloge` en bas). Revenir ensuite à `env:NeuroBoardS3`.
 
-Le dossier complet (algorigrammes, protocoles, tableaux de preuves) est dans [`docs/DigiWake_modules_logiciels.pdf`](docs/DigiWake_modules_logiciels.pdf), les algorigrammes en images dans [`docs/algorigrammes/`](docs/algorigrammes).
+Le dossier complet (algorigrammes, protocoles, tableaux de preuves) est dans [`docs/DigiWake_modules_logiciels.pdf`](docs/DigiWake_modules_logiciels.pdf), les algorigrammes en images dans [`docs/algorigrammes/`](docs/algorigrammes) (un par module ; version détaillée, un par fonction, dans `detailles/`).
 
 ## Contenu du dépôt
 
