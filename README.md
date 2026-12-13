@@ -1,1 +1,60 @@
-# DigiWake-Ing1
+# DigiWake – Firmware complet
+
+Réveil sur NeuroBoard-S3 (ESP32-S3) : RTC DS1302, 4 matrices MAX7219 en carré 2×2 (16×16), 2 boutons, OLED SSD1306, buzzer passif, HC-SR04.
+Le câblage est expliqué dans **[CABLAGE.md](CABLAGE.md)**.
+
+## Compiler et téléverser
+
+Ouvrir ce dossier dans VS Code avec PlatformIO, puis **Upload** (flèche →) et **Monitor** (prise).
+En ligne de commande : `pio run -t upload` puis `pio device monitor`.
+Si la carte `NeuroBoardS3` n'est pas installée sur le PC : `pio run -e esp32s3 -t upload`.
+
+## Organisation du code
+
+| Fichier | Rôle | Exigences |
+|---|---|---|
+| `include/config.h` | toutes les broches et constantes | |
+| `src/main.cpp` | machine à états (heure / menu / alarme), moniteur série | EF1 à EF6 |
+| `src/horloge.*` | RTC DS1302 (liaison 3 fils) | FS1, ET1.1, ET1.3 |
+| `src/matrice.*` | écran 16×16 : chiffres 5×7 qui défilent, barre de progression des secondes, cloche, PM | FS2, ET2.1–2.3, ET3.1 |
+| `src/boutons.*` | anti-rebond 30 ms, appui court / long / répété | FS3 |
+| `src/oled.*` | pilote SSD1306 écrit avec Wire (menu des réglages) | FS5, ET3.2, ET5.1, ET5.2 |
+| `src/buzzer.*` | lecteur de mélodie non bloquant avec `ledcWriteTone()` | FS4, ET4.1–4.2, ET4.6 |
+| `src/melodies.h` | 5 mélodies (< 10 s) en tableaux `const` → mémoire Flash : Frère Jacques, Au clair de la lune, Lever de soleil, Tetris (Korobeiniki), Machine à laver (La Truite de Schubert) | ET3.6, ET4.3–4.5 |
+| `src/ultrason.*` | HC-SR04, détection de la main < 10 cm | FS6, ET6.1 |
+| `src/reglages.*` | sauvegarde des réglages en Flash (Preferences) | |
+
+## Utilisation
+
+| Situation | BTN1 (GPIO 1) | BTN2 (GPIO 2) |
+|---|---|---|
+| Heure affichée | ouvre le menu | réveil ON / OFF |
+| Menu | réglage suivant (court) · enregistrer et sortir (long) | +1 (maintenu : défile vite) |
+| Alarme qui sonne | **arrêt définitif** | **arrêt définitif** |
+| Snooze en attente | annule le réveil | annule le réveil |
+
+Main devant le capteur pendant l'alarme → mélodie coupée immédiatement, nouvelle sonnerie après la durée de snooze.
+
+Ordre du menu : Heure → Minutes (réglées sur la **matrice**, le chiffre réglé clignote) → Heure du réveil → Minutes du réveil (sur l'**OLED**) → Réveil ON/OFF → Format 24h / 12h AM-PM → Mélodie (on l'entend en la choisissant) → Durée du snooze (1 à 30 min). Sans appui pendant 30 s, le menu se ferme et enregistre.
+
+Sur la matrice (16×16) : les heures en haut, les minutes en bas. Quand un chiffre change, l'ancien fait un petit saut puis tombe, et le nouveau tombe d'en haut, s'écrase un instant au sol, rebondit et se pose (courbe de ressort amorti).
+Au milieu (les 2 lignes centrales, 32 LEDs) : les 4 LEDs du centre clignotent à chaque seconde, et les 28 autres forment une barre de gauche à droite : 14 LEDs sur la ligne du haut pour 0-29 s, 14 sur la ligne du bas pour 30-59 s (une LED de plus toutes les 2,1 s environ). Coin haut-gauche = réveil activé (clignote pendant un snooze), coin haut-droit = PM en mode 12h. Pendant l'alarme, les chiffres clignotent.
+
+## Moniteur série (115200 bauds)
+
+| Commande | Effet |
+|---|---|
+| `2026-12-07 14:30:00` | règle la date et l'heure |
+| `sonner` | déclenche l'alarme tout de suite (pratique pour la démo) |
+| `etat` | affiche les réglages |
+| `test` | allume toutes les LEDs 3 s |
+
+## Comment l'alarme fonctionne (pour l'algorigramme de la soutenance 2)
+
+1. Toutes les 20 ms : lecture de la RTC.
+2. À chaque nouvelle minute : si réveil activé et heure = heure du réveil (ou fin du snooze) → mode ALARME.
+3. En mode ALARME, à chaque tour de boucle :
+   - le buzzer avance d'une note quand la durée de la note est écoulée ; toutes les 10 s la mélodie recommence (ET4.6) ;
+   - toutes les 60 ms une mesure HC-SR04 ; 2 mesures de suite < 10 cm → snooze (heure actuelle + durée de snooze) ;
+   - si un bouton est enfoncé → arrêt définitif, sans attendre le relâchement.
+4. Rien n'est bloquant (pas de `delay()` dans la mélodie) : c'est ce qui permet d'arrêter l'alarme « à tout moment » (ET6.4).
