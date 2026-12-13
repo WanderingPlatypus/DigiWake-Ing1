@@ -34,13 +34,26 @@ static void commande(uint8_t c) {
   Wire.endTransmission();
 }
 
-bool oledInit() {
+// Démarre (ou redémarre) le bus I2C. Timeout court : si l'écran est
+// débranché pendant un envoi, on ne bloque pas le reste du réveil.
+static void demarrerBus() {
+  static bool demarre = false;
+  if (demarre) Wire.end();                         // on repart d'un bus propre
+  demarre = true;
   Wire.begin(OLED_SDA, OLED_SCL);
   Wire.setClock(400000);                           // I2C à 400 kHz
-  Wire.beginTransmission(OLED_ADRESSE);
-  present = (Wire.endTransmission() == 0);         // ACK reçu ?
-  if (!present) return false;
+  Wire.setTimeOut(20);                             // 20 ms max par transaction
+}
 
+// L'écran répond-il à son adresse ? (ACK)
+static bool repond() {
+  Wire.beginTransmission(OLED_ADRESSE);
+  return Wire.endTransmission() == 0;
+}
+
+// Séquence d'initialisation du SSD1306 (à refaire à chaque rebranchement :
+// un écran qui a perdu l'alimentation a tout oublié)
+static void configurer() {
   const uint8_t init[] = {
     0xAE,         // écran éteint pendant la configuration
     0xD5, 0x80,   // horloge interne
@@ -58,9 +71,43 @@ bool oledInit() {
     0xAF          // écran allumé
   };
   for (uint8_t c : init) commande(c);
+}
+
+bool oledInit() {
+  demarrerBus();
+  present = repond();
+  if (!present) return false;
+  configurer();
   oledEffacer();
   oledEnvoyer();
-  return true;
+  return present;
+}
+
+// Branchement à chaud ("plug and play") : à appeler dans loop().
+// Une fois par seconde, on vérifie que l'écran répond :
+//  - il vient d'apparaître  -> on le réinitialise, renvoie true (redessiner)
+//  - il vient de disparaître -> on le marque absent et on remet le bus à zéro
+bool oledSurveiller(uint32_t now) {
+  static uint32_t tTest = 0;
+  if (now - tTest < 1000) return false;
+  tTest = now;
+
+  bool ok = repond();
+  if (ok && !present) {
+    delay(50);                                     // laisse l'écran s'alimenter
+    demarrerBus();
+    if (!repond()) return false;
+    present = true;
+    configurer();
+    Serial.println("[OLED] ecran rebranche -> reinitialise");
+    return true;
+  }
+  if (!ok && present) {
+    present = false;
+    demarrerBus();                                 // débloque le bus si besoin
+    Serial.println("[OLED] ecran debranche (le reste continue)");
+  }
+  return false;
 }
 
 void oledEffacer() { memset(buffer, 0, sizeof(buffer)); }
@@ -111,6 +158,11 @@ void oledEnvoyer() {
     Wire.beginTransmission(OLED_ADRESSE);
     Wire.write(0x40);                              // octet de contrôle : données
     Wire.write(&buffer[i], 16);
-    Wire.endTransmission();
+    if (Wire.endTransmission() != 0) {             // écran arraché pendant l'envoi
+      present = false;
+      demarrerBus();
+      Serial.println("[OLED] erreur I2C -> ecran considere absent");
+      return;
+    }
   }
 }

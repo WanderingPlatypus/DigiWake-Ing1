@@ -406,7 +406,7 @@ void setup() {
   Serial.println("[5/7] matrice");   matriceInit();
   Serial.println("[6/7] RTC");       horlogeInit();
   Serial.println("[7/7] OLED");
-  if (!oledInit()) Serial.println("[OLED] ERREUR : rien en 0x3C, verifier SDA 8 / SCL 9");
+  if (!oledInit()) Serial.println("[OLED] absent (rien en 0x3C, SDA 8 / SCL 9) : il sera detecte des qu'il est branche");
 
   maintenant = horlogeLire();
   derniereMinuteVerifiee = minuteDuJour(maintenant.Hour(), maintenant.Minute()); // pas d'alarme au démarrage
@@ -446,5 +446,6 @@ void loop() {
   if (now - tImage >= 15) { tImage = now; matriceRafraichir(); }      // ~60 images/s max
   if (now - tReinit >= 2000) { tReinit = now; matriceReinit(); }      // auto-réparation
 
+  if (oledSurveiller(now)) oledAMettreAJour = true;  // OLED débranché/rebranché à chaud
   mettreAJourOled();
 }

@@ -95,7 +95,10 @@ Astuce de vérification : la barre des secondes doit partir du bord gauche, au m
 
 1. Brancher l'USB, ouvrir le moniteur série à **115200 bauds**.
 2. Message `=== DigiWake ===` puis `Pret.` → la carte démarre.
-3. Pas de message `[OLED] ERREUR` → l'OLED répond en 0x3C (sinon : SDA/SCL inversés ou VCC sur 5V/3V3).
+3. Pas de message `[OLED] absent` → l'OLED répond en 0x3C (sinon : SDA/SCL inversés ou VCC sur 5V/3V3).
+
+### OLED branchable à chaud
+L'OLED peut être débranché et rebranché sans redémarrer la carte : le firmware vérifie chaque seconde s'il répond, le réinitialise dès qu'il revient (`[OLED] ecran rebranche` sur le moniteur série) et le reste du réveil continue pendant qu'il est absent. Pour ménager l'écran : au rebranchement, brancher **GND en premier**, puis VCC, puis SDA/SCL ; au débranchement, faire l'inverse (GND en dernier). Le plus sûr reste de le faire carte hors tension.
 4. Les heures s'affichent en haut de la matrice, les minutes en bas, et le petit carré du centre clignote à la seconde.
 5. Taper `test` → toutes les LEDs de la matrice s'allument 3 s.
 6. Taper `sonner` → la mélodie joue ; passer la main à moins de 10 cm → `[HC-SR04] main detectee` et snooze.
