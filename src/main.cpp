@@ -341,7 +341,7 @@ static void dessinerOledMenu() {
       oledTexteGrand(0, 4, txt);
       break;
   }
-  oledTexte(0, 7, "B1:SUIV B2:+ B1LONG:OK");
+  oledTexte(0, 7, "B1:SUIV B2:+ LONG:OK");   // 21 caractères max sur une ligne de l'OLED
 }
 
 static void dessinerOledSonnerie() {
