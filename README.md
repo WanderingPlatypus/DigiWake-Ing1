@@ -96,4 +96,3 @@ Le dossier complet (algorigrammes, protocoles, tableaux de preuves) est dans [`d
 | [`src/tests/`](src/tests) | programmes de test unitaire des modules logiciels (un environnement PlatformIO par module) |
 | [`docs/tests_unitaires.md`](docs/tests_unitaires.md) | protocoles et codes des 6 tests unitaires (soutenance 1) |
 | [`kicad/`](kicad) | un projet KiCad 7 par bloc (RTC, matrice, réglages, OLED, buzzer, HC-SR04), aperçus PDF dans `kicad/pdf/` |
-| [`boitier_3d/`](boitier_3d) | boîtier imprimable : modèle OpenSCAD paramétrique, STL et aperçus |
